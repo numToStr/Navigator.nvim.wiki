@@ -1,6 +1,6 @@
 There are 2 ways to integrate `Navigator.nvim` with `tmux` for a smooth navigation experience
 
-### Using tmux script
+### Using script
 
 Add the following to your `~/.tmux.conf` file. _Credit goes to [`vim-tmux-navigator`](https://github.com/christoomey/vim-tmux-navigator)_
 
