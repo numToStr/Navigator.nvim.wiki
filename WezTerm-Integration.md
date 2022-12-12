@@ -1,6 +1,9 @@
 Add the following snippet to your [`configuration file`](https://wezfurlong.org/wezterm/config/files.html#configuration-files). You can change the following keybindings as you may prefer.
 
 ```lua
+local act = wezterm.action
+local wezterm = require('wezterm')
+
 local function isViProcess(pane)
     return pane:get_foreground_process_name():find('n?vim') ~= nil
 end
@@ -31,6 +34,7 @@ wezterm.on('ActivatePaneDirection-down', function(window, pane)
 end)
 
 return {
+    -- ...your settings ...
     keys = {
         { key = 'h', mods = 'ALT', action = act.EmitEvent('ActivatePaneDirection-left') },
         { key = 'j', mods = 'ALT', action = act.EmitEvent('ActivatePaneDirection-down') },
