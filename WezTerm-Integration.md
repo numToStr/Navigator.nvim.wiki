@@ -1,8 +1,8 @@
 Add the following snippet to your [`configuration file`](https://wezfurlong.org/wezterm/config/files.html#configuration-files). You can change the following keybindings as you may prefer.
 
 ```lua
-local act = wezterm.action
 local wezterm = require('wezterm')
+local act = wezterm.action
 
 local function isViProcess(pane)
     return pane:get_foreground_process_name():find('n?vim') ~= nil
