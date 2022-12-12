@@ -1,6 +1,10 @@
 Welcome to the Navigator.nvim wiki!
 
-## Multiplexer Integrations
+## In-built Multiplexer(s)
 
 - [[Tmux|Tmux Integration]]
 - [[WezTerm|WezTerm Integration]]
+
+## Custom Multiplexer
+
+- [[Read More|Custom Multiplexer]]
