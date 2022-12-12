@@ -8,10 +8,8 @@ end
 local function conditionalActivatePane(window, pane, pane_direction, vim_direction)
     if isViProcess(pane) then
         window:perform_action(
-            act.Multiple({
-                act.SendKey({ key = 'w', mods = 'CTRL' }),
-                act.SendKey({ key = vim_direction }),
-            }),
+            -- This should match the keybinds you set in Neovim.
+            act.SendKey({ key = vim_direction, mods = 'ALT' }),
             pane
         )
     else
