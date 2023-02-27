@@ -1,20 +1,20 @@
 Kitty integration requires shipping two external "kittens" (python file) to handle the navigation logic. These two python files need to copied into your [kitty conf](https://sw.kovidgoyal.net/kitty/conf/) directory.
 
-For example, running from the root directory of wherever Navigator.nvim is installed on your system (shown here [paq-nvim](https://github.com/savq/paq-nvim)):
+For example, running from the root directory of wherever Navigator.nvim is installed on your system:
 
 ```sh
 cp lua/Navigator/mux/kitty/*.py ~/.config/kitty/
 ```
 
-After copying the python files into the correct location, add to your [kitty conf](https://sw.kovidgoyal.net/kitty/conf/)
+Add to your [kitty conf](https://sw.kovidgoyal.net/kitty/conf/):
 
 ```conf
 allow_remote_control yes
 
-# linux-only
+# linux
 listen_on unix:@mykitty
 
-# macos-only:
+# macos
 # listen_on unix:/tmp/mykitty
 # macos_options_as_alt both
 
