@@ -1,1 +1,0 @@
-Pending Zellij config options to fully support see [zellij issue #967](https://github.com/zellij-org/zellij/issues/967)
