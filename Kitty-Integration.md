@@ -97,3 +97,5 @@ def handle_result(args, result, target_window_id, boss):
 ```
 
 Restart Kitty, and enjoy!
+
+Thanks to [vim-kitty-navigator](https://github.com/knubie/vim-kitty-navigator) for the Python and inspiration.
