@@ -23,7 +23,7 @@ map alt+l kitten pass_keys.py neighboring_window right  alt+l
 map alt+p kitten pass_keys.py neighboring_window prev  alt+p
 ```
 
-2. Create a `neighboring_window.py` file in your [kitty conf](https://sw.kovidgoyal.net/kitty/conf/) directory that contains:
+2. Create a `navigator.py` file in your [kitty conf](https://sw.kovidgoyal.net/kitty/conf/) directory that contains:
 
 ```python
 def main():
