@@ -47,3 +47,41 @@ return {
     },
 }
 ```
+
+## A more robust way determining foreground process on Linux
+This approach is more similar to the tmux solution and supports understanding that vim/nvim is the fg process even if it's started through another command (that uses `$EDITOR` for example), such as `git commit`, `git jump`, `git rebase`, `chezmoi edit`, ...
+
+This uses the tty information provided by wezterm since 20230408 (see [pane:get_tty_name](https://wezfurlong.org/wezterm/config/lua/pane/get_tty_name.html)).
+
+```lua
+local w = require 'wezterm'
+local a = w.action
+local cb = w.action_callback
+
+local function is_inside_vim(pane)
+  local tty = pane:get_tty_name()
+  if tty == nil then return false end
+
+  local success, stdout, stderr = w.run_child_process
+    { 'sh', '-c',
+      'ps -o state= -o comm= -t' .. w.shell_quote_arg(tty) .. ' | ' ..
+      'grep -iqE \'^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?)(diff)?$\'' }
+
+  return success
+end
+
+local function Navigate(win, pane, key, dir)
+  if is_inside_vim(pane) then
+    win:perform_action(a.SendKey {key = key, mods = 'ALT'}, pane)
+  else
+    win:perform_action(a.ActivatePaneDirection(dir), pane)
+  end
+end
+
+return {
+  keys = {
+    { key = 'h', mods = 'ALT', action = cb(function(win, pane) Navigate(win, pane, 'h', 'Left')  end) },
+    { key = 'l', mods = 'ALT', action = cb(function(win, pane) Navigate(win, pane, 'l', 'Right') end) },
+  },
+}
+```
