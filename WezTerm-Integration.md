@@ -61,7 +61,6 @@ This uses the tty information provided by wezterm since 20230408 (see [pane:get_
 ```lua
 local w = require 'wezterm'
 local a = w.action
-local cb = w.action_callback
 
 local function is_inside_vim(pane)
   local tty = pane:get_tty_name()
@@ -75,18 +74,24 @@ local function is_inside_vim(pane)
   return success
 end
 
-local function Navigate(win, pane, key, dir)
-  if is_inside_vim(pane) then
-    win:perform_action(a.SendKey {key = key, mods = 'ALT'}, pane)
-  else
-    win:perform_action(a.ActivatePaneDirection(dir), pane)
+local function is_outside_vim(pane) return not is_inside_vim(pane) end
+
+local function bind_if(cond, key, mods, action)
+  local function callback (win, pane)
+    if cond(pane) then
+      win:perform_action(action, pane)
+    else
+      win:perform_action(a.SendKey({key=key, mods=mods}), pane)
+    end
   end
+
+  return {key=key, mods=mods, action=w.action_callback(callback)}
 end
 
 return {
   keys = {
-    { key = 'h', mods = 'ALT', action = cb(function(win, pane) Navigate(win, pane, 'h', 'Left')  end) },
-    { key = 'l', mods = 'ALT', action = cb(function(win, pane) Navigate(win, pane, 'l', 'Right') end) },
+    bind_if(is_outside_vim, 'h', 'ALT', a.ActivatePaneDirection('Left')),
+    bind_if(is_outside_vim, 'l', 'ALT', a.ActivatePaneDirection('Right')),
   },
 }
 ```
