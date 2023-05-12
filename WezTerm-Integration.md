@@ -1,3 +1,8 @@
+There are 2 examples of wezterm integrations below,
+1. Older (more tested?) version. (Does not work if vim is started from somewhere else than the commandline)
+2. More robust version that understands vim is the fg process if started via `tig`, `git commit`, `git jump`, `chezmoi edit` etc. (Only tested on Ubuntu)
+
+## 2
 Add the following snippet to your [`configuration file`](https://wezfurlong.org/wezterm/config/files.html#configuration-files). You can change the following keybindings as you may prefer.
 
 ```lua
@@ -48,7 +53,7 @@ return {
 }
 ```
 
-## A more robust way determining foreground process on Linux
+## 2. A more robust way determining foreground process on Linux
 This approach is more similar to the tmux solution and supports understanding that vim/nvim is the fg process even if it's started through another command (that uses `$EDITOR` for example), such as `git commit`, `git jump`, `git rebase`, `chezmoi edit`, ...
 
 This uses the tty information provided by wezterm since 20230408 (see [pane:get_tty_name](https://wezfurlong.org/wezterm/config/lua/pane/get_tty_name.html)).
