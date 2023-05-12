@@ -1,8 +1,8 @@
 There are 2 examples of wezterm integrations below,
-1. Older (more tested?) version. (Does not work if vim is started from somewhere else than the commandline)
-2. More robust version that understands vim is the fg process if started via `tig`, `git commit`, `git jump`, `chezmoi edit` etc. (Only tested on Ubuntu)
+1. "get_foreground_process_name" (Does not work if vim is started from somewhere else than the commandline)
+2. "get_tty_name" (More robust version that understands vim is the fg process if started via `tig`, `git commit`, `git jump`, `chezmoi edit` etc. - Only tested on Ubuntu)
 
-## 2
+## 1.
 Add the following snippet to your [`configuration file`](https://wezfurlong.org/wezterm/config/files.html#configuration-files). You can change the following keybindings as you may prefer.
 
 ```lua
