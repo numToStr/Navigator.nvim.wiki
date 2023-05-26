@@ -97,15 +97,15 @@ local keys = {
   { key = "h", mods = "LEADER",       action = act.EmitEvent("ActivatePaneLeft") },
   { key = "j", mods = "LEADER",       action = act.EmitEvent("ActivatePaneDown") },
   { key = "k", mods = "LEADER",       action = act.EmitEvent("ActivatePaneUp") },
-  { key = "l", mods = "LEADER",       action = act.EmitEvent("ActivatePaneRight") },
- 
+  { key = "l", mods = "LEADER",       action = act.EmitEvent("ActivatePaneRight") }
 }
 
 return keys
 ```
 
 ## tmux setup
-```
+
+```sh
 # ~/.tmux.conf
 
 is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?)(diff)?$'"
