@@ -101,3 +101,13 @@ local keys = {
 
 return keys
 ```
+
+## tmux setup
+```
+is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?)(diff)?$'"
+
+bind 'h' if-shell "$is_vim" 'send-keys C-w h' 'select-pane -L'
+bind 'j' if-shell "$is_vim" 'send-keys C-w j' 'select-pane -D'
+bind 'k' if-shell "$is_vim" 'send-keys C-w k' 'select-pane -U'
+bind 'l' if-shell "$is_vim" 'send-keys C-w l' 'select-pane -R'
+```
