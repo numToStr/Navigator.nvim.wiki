@@ -60,9 +60,22 @@ return {
 
 local wezterm = require("wezterm")
 local act = wezterm.action
-
 local function isVim(pane)
-  return pane:get_foreground_process_name():find("l?n?vim") ~= nil
+  local tty = pane:get_tty_name()
+  if tty == nil then
+    return false
+  end
+
+  local success, _, _ = wezterm.run_child_process({
+    "sh",
+    "-c",
+    "ps -o state= -o comm= -t"
+    .. wezterm.shell_quote_arg(tty)
+    .. " | "
+    .. "grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?)(diff)?$'",
+  })
+
+  return success
 end
 
 local function activatePane(window, pane, direction, vim_key)
