@@ -1,6 +1,8 @@
 ## neovim `lazy` setup
 
 ```lua
+-- ~/.config/nvim/lua/plugins/navigator.lua
+
 return {
   "numToStr/Navigator.nvim",
   keys = {
@@ -104,6 +106,8 @@ return keys
 
 ## tmux setup
 ```
+# ~/.tmux.conf
+
 is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?)(diff)?$'"
 
 bind 'h' if-shell "$is_vim" 'send-keys C-w h' 'select-pane -L'
