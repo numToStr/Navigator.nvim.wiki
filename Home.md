@@ -2,9 +2,9 @@ Welcome to the Navigator.nvim wiki!
 
 ## In-built Multiplexer(s)
 
+- [[Kitty|Kitty Integration]]
 - [[Tmux|Tmux Integration]]
 - [[WezTerm|WezTerm Integration]]
-- [[Kitty|Kitty Integration]]
 
 ## Custom Multiplexer
 
