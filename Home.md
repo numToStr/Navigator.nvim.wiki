@@ -4,6 +4,7 @@ Welcome to the Navigator.nvim wiki!
 
 - [[Tmux|Tmux Integration]]
 - [[WezTerm|WezTerm Integration]]
+- [[Kitty|Kitty Integration]]
 
 ## Custom Multiplexer
 
